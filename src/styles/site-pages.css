@@ -74,7 +74,11 @@
   background: var(--color-paper); color: var(--color-ink); padding: 40px 48px; border-radius: var(--radius-card);
 }
 .reading-panel > .prose { padding-top: 0; }
-.prose[data-post="powershell-nas-file-verification"] > p:not(:has(img)) { max-inline-size: 36em; }
+.prose[data-post="powershell-nas-file-verification"] > p:not(:has(img)) {
+  max-inline-size: 36em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .prose[data-post="powershell-nas-file-verification"] :is(th, td) { white-space: normal; }
 .reading-panel.prose > :first-child, .reading-panel > .prose > :first-child { margin-top: 0; }
 .site-page .reading-panel .post-meta { color: var(--color-ink-2); }
