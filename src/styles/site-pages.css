@@ -75,7 +75,6 @@
 }
 .reading-panel > .prose { padding-top: 0; }
 .prose[data-post="powershell-nas-file-verification"] > p:not(:has(img)) {
-  max-inline-size: 36em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
