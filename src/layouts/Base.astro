@@ -6,7 +6,8 @@ import '@fontsource-variable/newsreader';
 import { site } from '../lib/content.mjs';
 interface Props { title?: string; description?: string; image?: string | null; article?: boolean; bodyClass?: string; redirectTo?: string }
 const { title, description = site.description, image, article = false, bodyClass, redirectTo } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url);
+const canonical = new URL(redirectTo || Astro.url.pathname, site.url);
+canonical.hash = '';
 const path = Astro.url.pathname;
 const pageLabel = article ? 'JOURNAL' : path.startsWith('/categor') ? 'TOPICS' : path.startsWith('/tags') ? 'TAGS' : path.startsWith('/links') ? 'BOOKMARKS' : path.startsWith('/dividend') ? 'DIVIDENDS' : path.startsWith('/chart') ? 'MARKET' : path.startsWith('/utility') ? 'TOOLS' : path.startsWith('/about') ? 'ABOUT' : path.startsWith('/shortcut') ? 'LINKS' : path.startsWith('/page') ? 'ARCHIVE' : 'DAILY ON';
 function isActive(href: string) {
