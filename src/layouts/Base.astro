@@ -29,6 +29,22 @@ const nav = [['/', '기록'], ['/categories/', '주제별 보기'], ['/links/', 
     <meta property="og:type" content={article ? 'article' : 'website'} /><meta property="og:url" content={canonical} />
     <meta property="og:locale" content="ko_KR" /><meta property="og:site_name" content={site.name} />
     {image && <meta property="og:image" content={new URL(image, site.url)} />}
+    <script is:inline>
+      if (location.origin === "https://blog.aidaon.com") {
+        const measurementId = "G-4ZN5R0C98J";
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", measurementId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+        document.head.appendChild(tag);
+      }
+    </script>
   </head>
   <body class={bodyClass || `site-page${article ? ' article-page' : ''}`}>
     <a class="skip-link" href="#main">본문으로 바로가기</a>
