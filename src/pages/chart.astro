@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="배당·주가 차트">
+<Base description="종목 심볼로 과거 주가와 실제 배당금 지급 기록을 차트에서 확인하세요." title="배당·주가 차트">
   <header class="page-heading"><a class="back-link" href="/dividend/">← 배당 주식 목록</a><h1>배당과 주가의 흐름.</h1><p>기존 외부 데이터 저장소의 기록을 불러옵니다. 실시간 시세가 아니며, 배당금은 실제 지급액입니다. 지급 주기를 가정한 수익률로 환산하지 않습니다.</p></header>
   <form class="chart-form"><label for="symbol">종목 심볼</label><input id="symbol" name="s" pattern="[A-Za-z0-9.^\-]{1,15}" maxlength="15" required placeholder="예: AAPL" autocapitalize="characters" spellcheck="false" /><button type="submit">차트 보기</button></form>
   <p id="chart-status" role="status" aria-atomic="true">종목 심볼을 입력해 주세요.</p>

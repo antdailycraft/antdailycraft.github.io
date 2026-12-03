@@ -6,4 +6,4 @@ export function getStaticPaths() { return categories.map(category => ({ params: 
 const { category } = Astro.props;
 const filtered = visiblePosts.filter(p => p.categories.includes(category));
 ---
-<Base title={label(category)}><header class="page-heading"><a class="back-link" href="/categories/">← 주제별 보기</a><h1>{label(category)}</h1><p>{filtered.length}개의 기록</p></header><PostList posts={filtered} /></Base>
+<Base description={`${label(category)} 주제로 작성한 글 ${filtered.length}편을 최신순으로 모았습니다.`} title={label(category)}><header class="page-heading"><a class="back-link" href="/categories/">← 주제별 보기</a><h1>{label(category)}</h1><p>{filtered.length}개의 기록</p></header><PostList posts={filtered} /></Base>
